@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="PARRALES_EC — Creador digital de Ecuador. Gaming, entretenimiento, experiencias y comunidad.">
+  <title>PARRALES_EC | Creador digital</title>
+  <style>
+    :root {
+      --bg: #101114;
+      --panel: #17191e;
+      --gold: #d8bd88;
+      --gold-light: #f0dfbd;
+      --text: #f4f1eb;
+      --muted: #a7a6a2;
+      --line: rgba(216,189,136,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 5; backdrop-filter: blur(16px);
+      background: rgba(16,17,20,.86); border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-size: 1.02rem; font-weight: 800; letter-spacing: .16em; }
+    .brand span { color: var(--gold); }
+    nav { display:flex; gap:25px; color: var(--muted); font-size:.9rem; }
+    nav a:hover { color: var(--gold-light); }
+    .hero { min-height: 650px; display:grid; place-items:center; text-align:center; padding:100px 0 110px; position:relative; overflow:hidden; }
+    .hero:before, .hero:after {
+      content:""; position:absolute; width:440px; height:440px; border:1px solid rgba(216,189,136,.11);
+      border-radius:50%; pointer-events:none;
+    }
+    .hero:before { top:30px; left:-280px; }
+    .hero:after { bottom:-300px; right:-170px; width:600px; height:600px; }
+    .monogram {
+      width:86px; height:86px; margin:0 auto 28px; display:grid; place-items:center;
+      border:1px solid var(--gold); color:var(--gold-light); font-family: Georgia,serif;
+      font-size:2.7rem; box-shadow:0 0 50px rgba(216,189,136,.08);
+    }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.28em; font-size:.72rem; font-weight:700; }
+    h1 { margin:12px 0 10px; font-size:clamp(2.6rem, 8vw, 5.6rem); line-height:1.04; letter-spacing:.055em; }
+    h1 span { color:var(--gold); }
+    .subtitle { color:var(--muted); letter-spacing:.22em; text-transform:uppercase; font-size:.82rem; }
+    .intro { max-width:610px; margin:28px auto 34px; color:#c4c2bc; font-size:1.05rem; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:13px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 23px; border:1px solid var(--gold); color:var(--gold-light); font-weight:700; font-size:.88rem; transition:.2s; }
+    .btn.primary { background:var(--gold); color:#171717; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(216,189,136,.13); }
+    section { padding:82px 0; border-top:1px solid rgba(255,255,255,.06); }
+    .section-head { margin-bottom:34px; }
+    .section-head h2 { font-size:clamp(1.8rem,4vw,2.6rem); margin:8px 0; }
+    .section-head p { color:var(--muted); max-width:600px; margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:stretch; }
+    .card { background:var(--panel); border:1px solid rgba(255,255,255,.07); padding:30px; }
+    .card p { color:#c4c2bc; margin-bottom:0; }
+    .quote { display:flex; flex-direction:column; justify-content:center; border-color:var(--line); }
+    .quote strong { color:var(--gold-light); font: 1.7rem/1.35 Georgia,serif; }
+    .quote small { color:var(--muted); margin-top:18px; letter-spacing:.15em; text-transform:uppercase; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .tile { background:var(--panel); border:1px solid rgba(255,255,255,.07); padding:25px; min-height:155px; }
+    .tile .num { color:var(--gold); font-size:.75rem; letter-spacing:.15em; }
+    .tile h3 { margin:14px 0 5px; font-size:1.15rem; }
+    .tile p { color:var(--muted); margin:0; font-size:.92rem; }
+    .socials { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .social {
+      display:flex; align-items:center; justify-content:space-between; gap:15px; padding:20px 22px;
+      background:var(--panel); border:1px solid rgba(255,255,255,.08); transition:.2s;
+    }
+    .social:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .social b { display:block; }
+    .social span { color:var(--muted); font-size:.85rem; }
+    .arrow { color:var(--gold); font-size:1.3rem; }
+    .contact { text-align:center; background:linear-gradient(180deg, transparent, rgba(216,189,136,.045)); }
+    .contact p { color:var(--muted); margin:8px auto 25px; max-width:540px; }
+    footer { border-top:1px solid rgba(255,255,255,.07); padding:25px 0; color:var(--muted); font-size:.82rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+
+    /* Animaciones sutiles */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    .hero .monogram, .hero .eyebrow, .hero h1, .hero .subtitle, .hero .intro, .hero .actions { animation: fadeUp .8s both; }
+    .hero .eyebrow { animation-delay:.10s; } .hero h1 { animation-delay:.18s; }
+    .hero .subtitle { animation-delay:.26s; } .hero .intro { animation-delay:.34s; } .hero .actions { animation-delay:.42s; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .tile, .card, .social { transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .tile:hover, .card:hover { transform:translateY(-5px); border-color:var(--line); box-shadow:0 14px 34px rgba(0,0,0,.18); }
+    .btn { transition:transform .22s ease, box-shadow .22s ease, background .22s ease; }
+    .btn:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(216,189,136,.18); }
+    .monogram { transition:transform .35s ease, box-shadow .35s ease; }
+    .monogram:hover { transform:rotate(-5deg) scale(1.04); box-shadow:0 0 34px rgba(216,189,136,.18); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+
+    @media(max-width:700px) {
+      .nav { min-height:68px; } nav { gap:12px; font-size:.78rem; }
+      .about-grid, .grid { grid-template-columns:1fr; }
+      .socials { grid-template-columns:1fr; }
+      .hero { min-height:570px; padding:75px 0; }
+      section { padding:65px 0; }
+    }
+    @media(max-width:420px) { nav a:nth-child(2) { display:none; } .wrap { width:min(100% - 30px,1080px); } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">PARRALES<span>_EC</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contenido">Contenido</a>
+      <a href="#redes">Redes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="monogram">P</div>
+      <div class="eyebrow">Ecuador · Creador digital</div>
+      <h1>PARRALES<span>_EC</span></h1>
+      <div class="subtitle">Gaming · Entretenimiento · Experiencias</div>
+      <p class="intro">Un espacio para compartir contenido, descubrir nuevas experiencias y conectar con una comunidad que siempre va por más.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.tiktok.com/@parrales_ec" target="_blank" rel="noopener">VER MI TIKTOK ↗</a>
+        <a class="btn" href="#redes">MIS REDES</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">La marca</div>
+        <h2>Una identidad. Muchas experiencias.</h2>
+        <p>Conoce el espacio oficial de PARRALES_EC.</p>
+      </div>
+      <div class="about-grid">
+        <div class="card reveal">
+          <div class="eyebrow">Quién soy</div>
+          <p>Soy PARRALES_EC, creador digital de Ecuador. Aquí reúno mis plataformas, publicaciones y proyectos. Mi contenido combina gaming, entretenimiento, aventuras y momentos compartidos con la comunidad.</p>
+        </div>
+        <div class="card quote reveal">
+          <strong>“La esencia está en lo que compartimos y en lo que construimos.”</strong>
+          <small>PARRALES_EC</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contenido">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Qué encontrarás</div>
+        <h2>Contenido para descubrir</h2>
+        <p>Distintas formas de entretener, explorar y conectar.</p>
+      </div>
+      <div class="grid">
+        <article class="tile reveal"><div class="num">01 / GAMING</div><h3>Videojuegos</h3><p>Partidas, directos y momentos destacados.</p></article>
+        <article class="tile reveal"><div class="num">02 / EXPERIENCIAS</div><h3>Aventuras</h3><p>Nuevos lugares, retos y experiencias.</p></article>
+        <article class="tile reveal"><div class="num">03 / COMUNIDAD</div><h3>Conexiones</h3><p>Contenido y momentos junto a la comunidad.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="redes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Encuéntrame</div>
+        <h2>Mis redes sociales</h2>
+        <p>Sigue las novedades y acompáñame en cada plataforma.</p>
+      </div>
+      <div class="socials">
+        <a class="social reveal" href="https://www.tiktok.com/@parrales_ec" target="_blank" rel="noopener"><div><b>TikTok</b><span>@PARRALES_EC</span></div><div class="arrow">↗</div></a>
+        <a class="social reveal" href="https://www.instagram.com/santvex/" target="_blank" rel="noopener"><div><b>Instagram</b><span>@santvex</span></div><div class="arrow">↗</div></a>
+        <a class="social reveal" href="https://youtube.com/@santy593" target="_blank" rel="noopener"><div><b>YouTube</b><span>@santy593</span></div><div class="arrow">↗</div></a>
+        <div class="social reveal"><div><b>Twitch</b><span>Próximamente</span></div><div class="arrow">—</div></div>
+        <a class="social reveal" href="https://www.roblox.com/share?code=7b03a985158ed64a813a394aa2c2e9fa&amp;type=Profile&amp;source=ProfileShare&amp;stamp=1798514814531" target="_blank" rel="noopener"><div><b>Roblox</b><span>Perfil: PARRALES_EC</span></div><div class="arrow">↗</div></a>
+        <a class="social reveal" href="https://discord.gg/GUy94VaP" target="_blank" rel="noopener"><div><b>Discord</b><span>Únete a la comunidad PARRALES_EC</span></div><div class="arrow">↗</div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div class="eyebrow">Conecta</div>
+      <h2>Gracias por visitar mi espacio.</h2>
+      <p>Esto es PARRALES_EC. Nos vemos en las redes y en el próximo directo.</p>
+      <a class="btn primary" href="https://www.tiktok.com/@parrales_ec" target="_blank" rel="noopener">SEGUIR EN TIKTOK ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="year"></span> PARRALES_EC</span><span>Hecho con identidad desde Ecuador 🇪🇨</span></div>
+</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+const revealItems = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach(item => observer.observe(item));
+} else { revealItems.forEach(item => item.classList.add("visible")); }
+</script>
+</body>
+</html>
